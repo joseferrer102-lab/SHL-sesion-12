@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión 12: Seguridad en el Laboratorio — Edición Accesible ACACIA / UDL</title>
+    <style>
+        /* ==========================================================================
+           SISTEMA DE ACCESIBILIDAD UNIVERSAL (Guía ACACIA / UDL / WCAG 2.1 AAA)
+           - Tipografía sin gracias (Sans-Serif): Trebuchet MS (Sección 3.1 ACACIA)
+           - Tamaño base >= 20px (~15-22pt escalable hasta 28px; nunca < 14pt - Sección 3.2)
+           - Independencia del color: bordes, símbolos, jerarquía numérica y etiquetas (Sección 4.8 y 4.11)
+           ========================================================================== */
+        :root {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --bg-accent: #EFF6FF;
+            --text-primary: #0F172A;
+            --text-secondary: #1E293B;
+            /* Paleta Institucional UADY / ACACIA Alto Contraste */
+            --brand-primary: #1E3A8A;      /* Azul marino profundo (Contraste > 10:1) */
+            --brand-acacia: #6B1D5C;       /* Púrpura institucional ACACIA (Contraste > 9:1) */
+            --brand-gold: #854D0E;         /* Dorado oscuro accesible (Contraste > 7:1) */
+            --status-ok-bg: #E0F2FE;
+            --status-ok-border: #0369A1;
+            --status-warn-bg: #FEF3C7;
+            --status-warn-border: #92400E;
+            --status-crit-bg: #FEE2E2;
+            --status-crit-border: #991B1B;
+            --border-color: #94A3B8;
+            --focus-ring: #6B1D5C;
+            --font-scale: 1;
+            --para-spacing: 1.25em;
+            --line-height: 1.65;
+            --font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', Verdana, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0B1120;
+            --bg-secondary: #1E293B;
+            --bg-accent: #0F172A;
+            --text-primary: #F8FAFC;
+            --text-secondary: #E2E8F0;
+            --brand-primary: #7DD3FC;
+            --brand-acacia: #F0ABFC;
+            --brand-gold: #FDE047;
+            --status-ok-bg: #0C4A6E;
+            --status-ok-border: #7DD3FC;
+            --status-warn-bg: #451A03;
+            --status-warn-border: #FCD34D;
+            --status-crit-bg: #450A0A;
+            --status-crit-border: #FCA5A5;
+            --border-color: #64748B;
+            --focus-ring: #F0ABFC;
+        }
+
+        [data-theme="high-contrast"] {
+            --bg-primary: #000000;
+            --bg-secondary: #000000;
+            --bg-accent: #121212;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FFFF00;
+            --brand-primary: #00FFFF;
+            --brand-acacia: #FFFF00;
+            --brand-gold: #00FFFF;
+            --status-ok-bg: #000000;
+            --status-ok-border: #00FFFF;
+            --status-warn-bg: #000000;
+            --status-warn-border: #FFFF00;
+            --status-crit-bg: #000000;
+            --status-crit-border: #FF6B6B;
+            --border-color: #FFFFFF;
+            --focus-ring: #FFFF00;
+        }
+
+        [data-dyslexic="true"] {
+            --font-family: 'Trebuchet MS', Verdana, Arial, sans-serif;
+            letter-spacing: 0.06em;
+            word-spacing: 0.14em;
+            --line-height: 1.85;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: calc(20px * var(--font-scale));
+            line-height: var(--line-height);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Sección 4.12 ACACIA: Espaciado real entre párrafos mediante CSS sin líneas en blanco */
+        p {
+            margin-bottom: var(--para-spacing);
+        }
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Enlace de salto para navegación por teclado y lectores de pantalla */
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            background: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 12px 20px;
+            z-index: 2000;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 4px solid var(--focus-ring);
+        }
+
+        /* Barra Superior de Accesibilidad */
+        .a11y-toolbar {
+            background-color: var(--bg-secondary);
+            border-bottom: 3px solid var(--brand-acacia);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-tool {
+            background-color: var(--bg-accent);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-tool:hover, .btn-tool:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-primary);
+        }
+
+        .btn-tool[aria-pressed="true"] {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border-color: var(--brand-acacia);
+        }
+
+        [data-theme="high-contrast"] .btn-tool[aria-pressed="true"],
+        [data-theme="dark"] .btn-tool[aria-pressed="true"] {
+            color: #000000;
+        }
+
+        /* Barra de progreso */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-accent);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 12.5%;
+            background: var(--brand-acacia);
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        /* Encabezado Principal limpio sin tramas ni degradados (Sección 4.8) */
+        header.session-header {
+            background-color: var(--bg-secondary);
+            border: 3px solid var(--brand-acacia);
+            border-left: 12px solid var(--brand-acacia);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .unit-tag {
+            display: inline-block;
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+        }
+
+        [data-theme="high-contrast"] .unit-tag,
+        [data-theme="dark"] .unit-tag {
+            color: #000000;
+        }
+
+        h1 {
+            font-size: 1.75em;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 1.4em;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--brand-primary);
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.15em;
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
+            color: var(--brand-acacia);
+        }
+
+        /* Navegación de Pestañas con soporte de teclado (Sección 6 ACACIA) */
+        nav.tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-secondary);
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.65rem 0.5rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.78em;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn:hover, .tab-btn:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-acacia);
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            border-color: var(--brand-primary);
+        }
+
+        [data-theme="high-contrast"] .tab-btn[aria-selected="true"],
+        [data-theme="dark"] .tab-btn[aria-selected="true"] {
+            color: #000000;
+        }
+
+        section.tab-panel {
+            display: none;
+        }
+        section.tab-panel.active {
+            display: block;
+        }
+
+        .content-card {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .callout-box {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--brand-primary);
+            border-left: 8px solid var(--brand-primary);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.25rem 0;
+        }
+
+        .callout-warn {
+            background-color: var(--status-warn-bg);
+            border-color: var(--status-warn-border);
+            border-left-width: 8px;
+        }
+
+        .callout-ok {
+            background-color: var(--status-ok-bg);
+            border-color: var(--status-ok-border);
+            border-left-width: 8px;
+        }
+
+        .callout-crit {
+            background-color: var(--status-crit-bg);
+            border-color: var(--status-crit-border);
+            border-left-width: 8px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .item-card {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-top: 6px solid var(--brand-acacia);
+            border-radius: 10px;
+            padding: 1.35rem;
+        }
+
+        .badge-label {
+            display: inline-block;
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.75em;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        /* Tablas Simples Bidimensionales (Secciones 4.2 y 4.5 ACACIA) */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table.accessible-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--bg-secondary);
+        }
+
+        table.accessible-table caption {
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            text-align: left;
+            background-color: var(--bg-accent);
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        table.accessible-table th {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+
+        [data-theme="high-contrast"] table.accessible-table th,
+        [data-theme="dark"] table.accessible-table th {
+            color: #000000;
+        }
+
+        table.accessible-table td {
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        table.accessible-table tbody tr:nth-child(even) {
+            background-color: var(--bg-primary);
+        }
+
+        /* Formularios y Controles Interactivos */
+        .field-block {
+            margin-bottom: 1.15rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: 8px;
+            border: 2px solid var(--text-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9em;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .btn-action {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border: 2px solid var(--brand-acacia);
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        [data-theme="high-contrast"] .btn-action,
+        [data-theme="dark"] .btn-action {
+            color: #000000;
+        }
+
+        .btn-action:hover, .btn-action:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .feedback-panel {
+            margin-top: 1.15rem;
+            padding: 1.15rem;
+            border-radius: 8px;
+            border: 3px solid var(--brand-primary);
+            background-color: var(--bg-accent);
+            display: none;
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+
+        ul.acacia-bullets, ol.acacia-list {
+            padding-left: 1.75rem;
+        }
+        ul.acacia-bullets li, ol.acacia-list li {
+            margin-bottom: 0.6rem;
+        }
+        ul.acacia-bullets li::marker, ol.acacia-list li::marker {
+            color: var(--brand-acacia);
+            font-weight: 700;
+        }
+
+        .panel-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        kbd {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.1rem 0.45rem;
+            font-family: monospace;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        @media (max-width: 680px) {
+            body { font-size: calc(18px * var(--font-scale)); }
+        }
+    </style>
+</head>
+<body>
+    <a href="#contenido-principal" class="skip-link">Saltar directamente al contenido principal de la Sesión 12</a>
+
+    <!-- Barra Universal de Accesibilidad (WCAG / UDL / ACACIA) -->
+    <div class="a11y-toolbar" role="region" aria-label="Barra de herramientas de accesibilidad y personalización">
+        <div class="toolbar-group">
+            <span style="font-weight: 700; font-size: 0.85em;">Accesibilidad:</span>
+            <button type="button" class="btn-tool" id="btn-dec-font" aria-label="Disminuir tamaño de letra">A−</button>
+            <button type="button" class="btn-tool" id="btn-inc-font" aria-label="Aumentar tamaño de letra">A+</button>
+            <button type="button" class="btn-tool" id="btn-dyslexia" aria-pressed="false">Lectura Fácil (Dislexia)</button>
+            <button type="button" class="btn-tool" id="btn-theme">Contraste: Estándar</button>
+        </div>
+        <div class="toolbar-group">
+            <button type="button" class="btn-tool" id="btn-read" aria-label="Escuchar narración de la sección actual">🔊 Narrar sección</button>
+            <button type="button" class="btn-tool" id="btn-stop-read" style="display:none;" aria-label="Detener narración en voz alta">⏹ Detener voz</button>
+        </div>
+    </div>
+
+    <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="8" aria-label="Progreso de módulos de la Sesión 12">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <main id="contenido-principal" class="container">
+        <!-- Encabezado Único (Sección 4.3 ACACIA) -->
+        <header class="session-header">
+            <span class="unit-tag">Unidad III · Sesión 12 · Seguridad e Higiene Laboral</span>
+            <h1>Seguridad en el Laboratorio</h1>
+            <p>
+                <strong>Objetivo de aprendizaje:</strong> Al finalizar la sesión, el estudiante implementará estrategias de seguridad en el laboratorio, con base en el manejo y almacenamiento correcto para la prevención de accidentes, de acuerdo con la normatividad vigente.
+            </p>
+        </header>
+
+        <!-- Navegación entre las 8 secciones temáticas -->
+        <nav class="tabs-nav" role="tablist" aria-label="Secciones de la Sesión 12 (Use flechas izquierda y derecha para navegar)">
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" tabindex="0">1. Accidentes Comunes</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">2. Equipo Emergencia</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">3. Extracción Gases</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" tabindex="-1">4. Almacenamiento</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="panel-5" tabindex="-1">5. Uso Seguro y EPP</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-6" aria-selected="false" aria-controls="panel-6" tabindex="-1">6. Verificador Reactivos</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-7" aria-selected="false" aria-controls="panel-7" tabindex="-1">7. Ejercicio 14: Caso</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-8" aria-selected="false" aria-controls="panel-8" tabindex="-1">8. Guía ACACIA / UDL</button>
+        </nav>
+
+        <!-- ======================================================================
+             SECCIÓN 1: ACCIDENTES EN EL LABORATORIO MÁS COMUNES
+             ====================================================================== -->
+        <section id="panel-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
+            <div class="content-card">
+                <h2>Accidentes en el Laboratorio Más Comunes</h2>
+                <p>
+                    El reconocimiento oportuno de los incidentes frecuentes permite establecer barreras de control antes de iniciar cualquier práctica experimental. En la presentación se identifican siete escenarios principales de accidente:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 1. Los siete accidentes más comunes en el laboratorio y su mecanismo de ocurrencia</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">N.º</th>
+                                <th scope="col">Tipo de Accidente</th>
+                                <th scope="col">Descripción del Escenario y Riesgo Asociado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1</strong></td>
+                                <td><strong>Derrame en el cuerpo</strong></td>
+                                <td>Proyección o vertido accidental de líquidos reactivos o corrosivos sobre la ropa y la piel durante el trasvase o manipulación de matraces y recipientes.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2</strong></td>
+                                <td><strong>Corte</strong></td>
+                                <td>Heridas lacerantes o punzantes causadas por la rotura de material de vidrio (tubos de ensayo, pipetas, matraces) al forzar tapones o manipular cristalería dañada.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3</strong></td>
+                                <td><strong>Choque eléctrico</strong></td>
+                                <td>Descarga eléctrica por contacto con clavijas dañadas, cables pelados, equipos sin puesta a tierra o manipulación de conexiones eléctricas con las manos húmedas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4</strong></td>
+                                <td><strong>Caída por obstáculos</strong></td>
+                                <td>Tropezones y caídas al mismo nivel provocados por cajas, mochilas o materiales colocados en los pasillos y áreas de tránsito del laboratorio.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5</strong></td>
+                                <td><strong>Salpicadura en ojos</strong></td>
+                                <td>Impacto de gotas de sustancias químicas o biológicas en la mucosa ocular por ausencia de lentes de seguridad o apertura brusca de frascos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6</strong></td>
+                                <td><strong>Generación de humos o gases</strong></td>
+                                <td>Emanación súbita de vapores tóxicos, irritantes o corrosivos fuera de una campana de extracción durante reacciones químicas o calentamiento de sustancias.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>7</strong></td>
+                                <td><strong>Incendios</strong></td>
+                                <td>Ignición de disolventes inflamables o vapores orgánicos por presencia de mecheros, parrillas eléctricas calientes o chispas cerca de sustancias volátiles.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <span>Sección 1 de 8</span>
+                <button type="button" class="btn-action" onclick="activateTab(2)">Continuar a Equipo de Emergencia →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 2: EQUIPO DE EMERGENCIA Y LAVADOS DE EMERGENCIA
+             ====================================================================== -->
+        <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" tabindex="0">
+            <div class="content-card">
+                <h2>Equipo de Emergencia del Laboratorio</h2>
+                <p>
+                    Todo laboratorio debe contar con dispositivos de respuesta inmediata señalizados, despejados y en óptimas condiciones de operación:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card" style="border-top-color: var(--status-crit-border);">
+                        <span class="badge-label">Control de Fuego</span>
+                        <h3>Extinguidores y Mantas Ignífugas</h3>
+                        <p>
+                            Constituyen el sistema de emergencia más habitual para actuar de forma inmediata ante <strong>conatos de incendio</strong> en mesas de trabajo o sobre la ropa de una persona.
+                        </p>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--brand-primary);">
+                        <span class="badge-label">Atención Primaria</span>
+                        <h3>Botiquín de Primeros Auxilios</h3>
+                        <ul class="acacia-bullets">
+                            <li>Sirve para atender lesiones leves o aquellas que no requieren asistencia médica inmediata.</li>
+                            <li>Debe ubicarse en una <strong>zona fresca y seca</strong>.</li>
+                            <li>Debe mantenerse en buenas condiciones, completo y reabastecido después de cada uso.</li>
+                            <li>Los usuarios deben estar informados de su contenido y del correcto uso de cada elemento.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Lavados de Emergencia: Ducha, Fuente Lavaojos y Botellas</h2>
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 2. Especificaciones técnicas y uso de los equipos de lavado de emergencia</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Equipo</th>
+                                <th scope="col">Función Principal</th>
+                                <th scope="col">Características Técnicas</th>
+                                <th scope="col">Cuándo Utilizarlo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Ducha de Seguridad</strong></td>
+                                <td>Descontaminar rápidamente a una persona ante salpicaduras químicas extensas o incendios en la ropa.</td>
+                                <td>
+                                    <ul class="acacia-bullets">
+                                        <li>Proporciona abundante agua de forma inmediata.</li>
+                                        <li>Cubre completamente el cuerpo.</li>
+                                        <li>Cuenta con cabezal de amplio alcance.</li>
+                                        <li>Se activa mediante una válvula de apertura rápida.</li>
+                                    </ul>
+                                </td>
+                                <td>Emergencias por exposición corporal masiva a sustancias químicas o fuego en la ropa.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Fuente Lavaojos</strong></td>
+                                <td>Descontaminar rápida y eficazmente los ojos y la cara ante salpicaduras de sustancias peligrosas.</td>
+                                <td>
+                                    <ul class="acacia-bullets">
+                                        <li>Cuenta con dos boquillas separadas entre <strong>10 y 20 cm</strong>.</li>
+                                        <li>Suministra agua potable para el lavado.</li>
+                                        <li>Produce un chorro de <strong>baja presión</strong> para evitar lesiones o dolor ocular.</li>
+                                    </ul>
+                                </td>
+                                <td>Emergencias por contacto de sustancias químicas con los ojos o el rostro.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Botellas Lavaojos</strong></td>
+                                <td>Lavado ocular urgente e inmediato ante la exposición a productos químicos.</td>
+                                <td>Frascos o botellas individuales diseñados para fijarse en la pared o transportarse como equipo portátil.</td>
+                                <td>Auxilio inmediato en el puesto de trabajo mientras se traslada al afectado a la fuente lavaojos fija.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(1)">← Anterior: Accidentes Comunes</button>
+                <button type="button" class="btn-action" onclick="activateTab(3)">Continuar a Sistemas de Extracción →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 3: SISTEMAS DE EXTRACCIÓN DE GASES Y CAMPANAS
+             ====================================================================== -->
+        <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" tabindex="0">
+            <div class="content-card">
+                <h2>Sistemas de Extracción de Gases</h2>
+                <p>
+                    Los <strong>sistemas de extracción de gases</strong> capturan, contienen y expulsan las emisiones generadas por sustancias químicas peligrosas antes de que alcancen la zona respiratoria del personal.
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card" style="border-top-color: var(--brand-primary);">
+                        <span class="badge-label">Contención Integral</span>
+                        <h3>Funciones de las Campanas de Extracción</h3>
+                        <ul class="acacia-bullets">
+                            <li>Protegen al operador contra proyecciones y salpicaduras.</li>
+                            <li>Permiten trabajar en un área del laboratorio donde se asegura la ausencia de focos de ignición.</li>
+                            <li>Pueden proteger incluso frente a pequeñas explosiones.</li>
+                            <li>Permiten la entrada de aire limpio en trabajos que lo requieren.</li>
+                            <li>Facilitan la renovación general del aire del laboratorio.</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--brand-acacia);">
+                        <span class="badge-label">Diseño Ergonómico y Seguro</span>
+                        <h3>Requisitos que Debe Cumplir una Vitrina</h3>
+                        <ul class="acacia-bullets">
+                            <li>Permitir la observación clara del desarrollo del trabajo en su interior.</li>
+                            <li>No obstaculizar el desarrollo de las operaciones dentro de la cabina.</li>
+                            <li>Funcionar adecuadamente con la guillotina abierta o cerrada según diseño.</li>
+                            <li>Ser fácil de lavar y descontaminar.</li>
+                            <li>No provocar ruidos excesivos que afecten la comunicación o concentración.</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--status-ok-border);">
+                        <span class="badge-label">Captación en el Foco</span>
+                        <h3>Extracción Localizada</h3>
+                        <p>
+                            Son dispositivos mecánicos cuya finalidad es captar los contaminantes liberados en un foco puntual antes de que se dispersen en el ambiente de trabajo.
+                        </p>
+                        <p>
+                            <strong>Componentes esenciales:</strong> Una boca de captación, un conducto, un sistema extractor y una salida al exterior.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="callout-warn callout-box" style="margin-top: 1.5rem;">
+                    <span class="badge-label">Protocolo Operativo Obligatorio</span>
+                    <h3>Recomendaciones para Trabajar en Campanas de Extracción</h3>
+                    <ol class="acacia-list">
+                        <li>Asegurarse de que el sistema de extracción funciona correctamente antes de iniciar.</li>
+                        <li>Situar las operaciones que generan la contaminación a una distancia <strong>no inferior a 15 o 20 cm del marco de abertura</strong> de la vitrina.</li>
+                        <li>La pantalla protectora (guillotina) debe colocarse siempre a <strong>menos de 50 cm de la superficie de trabajo</strong>.</li>
+                        <li>Reducir la abertura de la vitrina al mínimo espacio compatible con el trabajo que se va a realizar.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(2)">← Anterior: Equipo de Emergencia</button>
+                <button type="button" class="btn-action" onclick="activateTab(4)">Continuar a Almacenamiento de Sustancias →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 4: ALMACENAMIENTO DE SUSTANCIAS QUÍMICAS
+             ====================================================================== -->
+        <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0">
+            <div class="content-card">
+                <h2>Almacenamiento Seguro de Sustancias Químicas</h2>
+                <p>
+                    Un almacenamiento ordenado y basado en compatibilidad química evita reacciones violentas, derrames e incendios:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">1. Reglas Generales</span>
+                        <h3>Condiciones Físicas y Envases</h3>
+                        <ul class="acacia-bullets">
+                            <li>Almacenar los materiales a una altura adecuada y segura.</li>
+                            <li><strong>No bloquear</strong> extintores, tomas de agua contra incendios, señalización ni salidas de emergencia.</li>
+                            <li>Mantener cantidades mínimas o estrictamente necesarias de sustancias.</li>
+                            <li>Conservar siempre los reactivos en sus <strong>envases originales</strong>.</li>
+                            <li>Evitar el ingreso de <strong>luz solar directa</strong> sobre las sustancias químicas.</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">2. Infraestructura y Ubicación</span>
+                        <h3>Estanterías y Organización por Niveles</h3>
+                        <ul class="acacia-bullets">
+                            <li><strong>Estanterías:</strong> De alta resistencia mecánica e incombustibles, pintadas o recubiertas con superficies fáciles de limpiar y equipadas con <strong>canaletas de retención de líquidos</strong>.</li>
+                            <li><strong>Estantes inferiores:</strong> Colocar envases pesados o voluminosos, así como ácidos y bases fuertes (mayor riesgo por corrosión o contacto deben ir más abajo).</li>
+                            <li><strong>Reactivos sensibles al agua:</strong> Ubicarlos lejos de tomas y tuberías de agua, y alejados de materiales inflamables.</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">3. Separación y Trazabilidad</span>
+                        <h3>Pictogramas SGA, Prohibiciones y Registro</h3>
+                        <ul class="acacia-bullets">
+                            <li>Agrupar productos con características similares (pictogramas GHS02 inflamables, GHS03 comburentes, GHS04 gases a presión, GHS06 toxicidad aguda, GHS08 cancerígenos/mutágenos, GHS09 daño acuático) y <strong>separar los incompatibles</strong>.</li>
+                            <li>Aislar o confinar sustancias muy tóxicas, cancerígenas, explosivas o pestilentes.</li>
+                            <li><strong>Prohibiciones absolutas:</strong> No almacenar sustancias químicas dentro de la campana de extracción de gases, no conectar dispositivos eléctricos dentro de áreas de almacenamiento y no guardar reactivos en refrigeradores de alimentos perecederos.</li>
+                            <li><strong>Registro actualizado:</strong> Indicar fecha de recepción o preparación, nombre del responsable y fecha de la última manipulación.</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="table-wrapper" style="margin-top: 1.5rem;">
+                    <table class="accessible-table">
+                        <caption>Tabla 3. Matriz de incompatibilidades químicas críticas y consecuencias de su mezcla</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Grupo Químico A</th>
+                                <th scope="col">Incompatible con Grupo Químico B</th>
+                                <th scope="col">Consecuencia Peligrosa en Caso de Contacto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Corrosivos</strong></td>
+                                <td><strong>Tóxicos</strong></td>
+                                <td>Generación de gas tóxico.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Corrosivos</strong></td>
+                                <td><strong>Inflamables</strong></td>
+                                <td>Explosión / fuego.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Inflamables</strong></td>
+                                <td><strong>Oxidantes (Comburentes)</strong></td>
+                                <td>Explosión / fuego violento.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ácidos</strong></td>
+                                <td><strong>Bases (Álcalis)</strong></td>
+                                <td>Reacción exotérmica violenta con liberación de humos corrosivos y calor.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(3)">← Anterior: Extracción de Gases</button>
+                <button type="button" class="btn-action" onclick="activateTab(5)">Continuar a Uso Seguro y EPP →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 5: USO SEGURO DE SUSTANCIAS QUÍMICAS Y EPP
+             ====================================================================== -->
+        <section id="panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" tabindex="0">
+            <div class="content-card">
+                <h2>Uso Seguro de Sustancias Químicas y Equipo de Protección Personal (EPP)</h2>
+                <p>
+                    La disciplina operativa y la vestimenta adecuada protegen el cuerpo, los ojos, las manos, los pies y las vías respiratorias durante cada sesión práctica:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card" style="border-top-color: var(--brand-primary);">
+                        <span class="badge-label">Barrera Física Obligatoria</span>
+                        <h3>Vestimenta y EPP en el Laboratorio</h3>
+                        <ul class="acacia-bullets">
+                            <li><strong>Pantalón largo de mezclilla</strong> y <strong>zapatos cerrados de piel</strong> (estrictamente prohibido el uso de tenis o calzado abierto).</li>
+                            <li><strong>Bata de algodón</strong> de manga larga (debe retirarse al salir del laboratorio).</li>
+                            <li><strong>Lentes de seguridad</strong> (goggles contra salpicaduras).</li>
+                            <li><strong>Guantes de nitrilo o neopreno</strong> compatibles con los reactivos.</li>
+                            <li><strong>Mascarilla o respirador con cartuchos</strong> para gases o vapores cuando aplique.</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--status-crit-border);">
+                        <span class="badge-label">Conducta e Higiene</span>
+                        <h3>Reglas de Operación Segura</h3>
+                        <ul class="acacia-bullets">
+                            <li><strong>Prohibido comer, beber o fumar</strong> dentro del laboratorio.</li>
+                            <li><strong>Limpieza general:</strong> Mantener siempre ordenada y limpia el área de trabajo.</li>
+                            <li><strong>Higiene de manos:</strong> Lavarse las manos con agua y jabón antes y después de ingresar al laboratorio.</li>
+                            <li><strong>Lectura de etiquetas:</strong> Leer cuidadosamente las etiquetas e indicaciones de peligro de cada producto químico antes de abrirlo.</li>
+                            <li><strong>Etiquetado obligatorio:</strong> Etiquetar todo recipiente trasvasado o preparado (<em>"Las sustancias químicas solas no hablan: ¡identifíquelas!"</em>) para evitar confusiones.</li>
+                            <li><strong>¡No mezcles productos químicos!</strong> Nunca mezclar sustancias al azar ni utilizarlas para fines no recomendados.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(4)">← Anterior: Almacenamiento</button>
+                <button type="button" class="btn-action" onclick="activateTab(6)">Ir al Simulador de Incompatibilidades →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 6: SIMULADOR INTERACTIVO DE COMPATIBILIDAD DE ALMACENAMIENTO
+             ====================================================================== -->
+        <section id="panel-6" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-6" tabindex="0">
+            <div class="content-card">
+                <h2>Verificador Interactivo de Incompatibilidades de Almacenamiento</h2>
+                <p>
+                    Selecciona dos familias de sustancias químicas para comprobar si pueden almacenarse juntas en el mismo anaquel o si deben separarse conforme a la matriz de la Sesión 12:
+                </p>
+
+                <div class="grid-cards">
+                    <div class="field-block">
+                        <label for="sel-grupo-a">Sustancia o Grupo A:</label>
+                        <select id="sel-grupo-a">
+                            <option value="corrosivos">Corrosivos</option>
+                            <option value="inflamables">Inflamables</option>
+                            <option value="oxidantes">Oxidantes / Comburentes</option>
+                            <option value="acidos">Ácidos fuertes</option>
+                            <option value="bases">Bases / Álcalis fuertes</option>
+                            <option value="toxicos">Tóxicos</option>
+                        </select>
+                    </div>
+
+                    <div class="field-block">
+                        <label for="sel-grupo-b">Sustancia o Grupo B:</label>
+                        <select id="sel-grupo-b">
+                            <option value="toxicos">Tóxicos</option>
+                            <option value="inflamables">Inflamables</option>
+                            <option value="oxidantes">Oxidantes / Comburentes</option>
+                            <option value="bases">Bases / Álcalis fuertes</option>
+                            <option value="corrosivos">Corrosivos</option>
+                            <option value="acidos">Ácidos fuertes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-action" onclick="evaluarCompatibilidad()">Evaluar Compatibilidad Química</button>
+                <div id="fb-compatibilidad" class="feedback-panel" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(5)">← Anterior: Uso Seguro y EPP</button>
+                <button type="button" class="btn-action" onclick="activateTab(7)">Continuar al Ejercicio 14: Anatomía de un Desastre →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 7: EJERCICIO 14 — ANATOMÍA DE UN DESASTRE
+             ====================================================================== -->
+        <section id="panel-7" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-7" tabindex="0">
+            <div class="content-card">
+                <h2>Ejercicio 14: Anatomía de un Desastre</h2>
+                <div class="callout-box">
+                    <span class="badge-label">Actividad en Equipos de Trabajo</span>
+                    <ol class="acacia-list">
+                        <li>En equipos de trabajo, observar atentamente el video <strong>"Anatomía de un desastre"</strong>. Analizar el caso e identificar los peligros, riesgos y condiciones de trabajo que contribuyeron al accidente.</li>
+                        <li>Describir las <strong>vías de exposición</strong>, los <strong>efectos en la salud</strong> y las <strong>causas del incidente</strong>.</li>
+                        <li>Proponer <strong>medidas preventivas y correctivas</strong> que hubieran permitido evitar o reducir las consecuencias del accidente.</li>
+                        <li>Registrar sus respuestas de forma clara y fundamentada con el video.</li>
+                        <li>Compartir sus conclusiones con el grupo, destacando las principales lecciones aprendidas para la seguridad en el laboratorio.</li>
+                    </ol>
+                </div>
+
+                <h3>Bitácora Digital del Equipo — Ejercicio 14</h3>
+                <div class="field-block">
+                    <label for="e14-peligros">1. Peligros, riesgos y condiciones inseguras observadas en el laboratorio:</label>
+                    <textarea id="e14-peligros" placeholder="Describe almacenamiento inadecuado, falta de etiquetado, derrames, ausencia de contención o equipos dañados..."></textarea>
+                </div>
+
+                <div class="field-block">
+                    <label for="e14-vias">2. Vías de exposición, efectos en la salud y causas raíz del incidente:</label>
+                    <textarea id="e14-vias" placeholder="Analiza inhalación de vapores, contacto dérmico/ocular, reacciones incompatibles y fallas humanas o técnicas..."></textarea>
+                </div>
+
+                <div class="field-block">
+                    <label for="e14-medidas">3. Medidas preventivas y correctivas propuestas (EPP, extracción, almacenamiento):</label>
+                    <textarea id="e14-medidas" placeholder="Especifica el uso de campana de extracción, charolas de retención, etiquetado SGA y equipo de emergencia..."></textarea>
+                </div>
+
+                <button type="button" class="btn-action" onclick="guardarBitacoraE14()">Validar Estructura de Respuesta del Equipo</button>
+                <div id="fb-e14" class="feedback-panel" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(6)">← Anterior: Verificador Reactivos</button>
+                <button type="button" class="btn-action" onclick="activateTab(8)">Ver Guía ACACIA / UDL →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 8: CUMPLIMIENTO DE PAUTAS ACACIA / UDL / WCAG
+             ====================================================================== -->
+        <section id="panel-8" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-8" tabindex="0">
+            <div class="content-card">
+                <h2>Configuración de Accesibilidad Digital (Pautas ACACIA / WCAG)</h2>
+                <p>
+                    Este recurso web HTML5 ha sido diseñado siguiendo los criterios de accesibilidad digital del Proyecto ACACIA y los estándares WCAG 2.1 AAA:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 4. Verificación de criterios de accesibilidad digital aplicados a la Sesión 12</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Criterio ACACIA / WCAG</th>
+                                <th scope="col">Implementación Técnica en este Recurso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Alternativa textual a infografías y señalética (Sección 4.1 ACACIA)</strong></td>
+                                <td>Las ilustraciones de los 7 accidentes comunes, equipos de lavado de emergencia, campanas de extracción, pictogramas SGA, incompatibilidades químicas y señales de prohibición (no comer/beber/fumar) se describen mediante texto estructurado y tablas semánticas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tipografía sin gracias y tamaño mínimo (&ge;14 pt)</strong></td>
+                                <td>Fuente <code>Trebuchet MS</code> en tamaño base de 20 px escalable mediante controles <code>A−</code> y <code>A+</code>, con opción de espaciado ampliado para dislexia.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Independencia del color y alto contraste</strong></td>
+                                <td>Los alertas de incompatibilidad y niveles de riesgo combinan bordes gruesos, etiquetas textuales explícitas y contraste superior a 7:1.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Navegación por teclado y síntesis de voz</strong></td>
+                                <td>Control completo con <kbd>Tab</kbd>, <kbd>Flecha Izquierda</kbd> / <kbd>Flecha Derecha</kbd> entre pestañas y atajo <kbd>Alt</kbd>+<kbd>L</kbd> para narración en voz alta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(7)">← Anterior: Ejercicio 14</button>
+                <button type="button" class="btn-action" onclick="activateTab(1)">↻ Volver a la Sección 1</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const totalTabs = 8;
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+        function activateTab(tabIndex) {
+            stopSpeech();
+            for (let i = 1; i <= totalTabs; i++) {
+                const panel = document.getElementById(`panel-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const isSelected = (i === tabIndex);
+
+                panel.classList.toggle('active', isSelected);
+                btn.setAttribute('aria-selected', isSelected);
+                btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+            }
+
+            const progressFill = document.getElementById('progress-fill');
+            const progressTrack = progressFill.parentElement;
+            progressFill.style.width = `${(tabIndex / totalTabs) * 100}%`;
+            progressTrack.setAttribute('aria-valuenow', tabIndex);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación por teclado en pestañas
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateTab(idx + 1));
+            btn.addEventListener('keydown', (e) => {
+                let targetIdx = null;
+                if (e.key === 'ArrowRight') {
+                    targetIdx = (idx + 1) % totalTabs;
+                } else if (e.key === 'ArrowLeft') {
+                    targetIdx = (idx - 1 + totalTabs) % totalTabs;
+                } else if (e.key === 'Home') {
+                    targetIdx = 0;
+                } else if (e.key === 'End') {
+                    targetIdx = totalTabs - 1;
+                }
+                if (targetIdx !== null) {
+                    e.preventDefault();
+                    activateTab(targetIdx + 1);
+                    tabButtons[targetIdx].focus();
+                }
+            });
+        });
+
+        // Escalado de fuente accesible
+        let currentScale = 1;
+        document.getElementById('btn-inc-font').addEventListener('click', () => {
+            if (currentScale < 1.45) {
+                currentScale = Math.round((currentScale + 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        document.getElementById('btn-dec-font').addEventListener('click', () => {
+            if (currentScale > 0.85) {
+                currentScale = Math.round((currentScale - 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        // Modo Lectura Fácil / Dislexia
+        const btnDyslexia = document.getElementById('btn-dyslexia');
+        btnDyslexia.addEventListener('click', () => {
+            const active = btnDyslexia.getAttribute('aria-pressed') === 'true';
+            btnDyslexia.setAttribute('aria-pressed', !active);
+            if (!active) {
+                document.documentElement.setAttribute('data-dyslexic', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-dyslexic');
+            }
+        });
+
+        // Selector de contraste
+        const themeList = ['standard', 'dark', 'high-contrast'];
+        const themeNames = ['Contraste: Estándar', 'Contraste: Oscuro', 'Contraste: Alto AAA'];
+        let themeIdx = 0;
+
+        document.getElementById('btn-theme').addEventListener('click', (e) => {
+            themeIdx = (themeIdx + 1) % themeList.length;
+            const selected = themeList[themeIdx];
+            if (selected === 'standard') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', selected);
+            }
+            e.target.textContent = themeNames[themeIdx];
+        });
+
+        // Narración en Voz Alta (Web Speech API)
+        const btnRead = document.getElementById('btn-read');
+        const btnStopRead = document.getElementById('btn-stop-read');
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            btnRead.style.display = 'inline-flex';
+            btnStopRead.style.display = 'none';
+        }
+
+        function startSpeech() {
+            if (!('speechSynthesis' in window)) {
+                alert('Este navegador no dispone de síntesis de voz.');
+                return;
+            }
+            stopSpeech();
+            const activePanel = document.querySelector('.tab-panel.active');
+            const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+            utterance.lang = 'es-MX';
+            utterance.rate = 0.95;
+            utterance.onend = stopSpeech;
+            utterance.onerror = stopSpeech;
+
+            btnRead.style.display = 'none';
+            btnStopRead.style.display = 'inline-flex';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        btnRead.addEventListener('click', startSpeech);
+        btnStopRead.addEventListener('click', stopSpeech);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && (e.key === 'l' || e.key === 'L')) {
+                e.preventDefault();
+                if (btnStopRead.style.display === 'inline-flex') {
+                    stopSpeech();
+                } else {
+                    startSpeech();
+                }
+            }
+        });
+
+        // Verificador de incompatibilidades químicas
+        function evaluarCompatibilidad() {
+            const a = document.getElementById('sel-grupo-a').value;
+            const b = document.getElementById('sel-grupo-b').value;
+            const fb = document.getElementById('fb-compatibilidad');
+            fb.classList.add('show');
+
+            const pair = [a, b].sort().join('+');
+            let title = '';
+            let desc = '';
+
+            if (a === b) {
+                title = 'COMPATIBILIDAD GENERAL (Mismo grupo químico)';
+                desc = 'Los productos de características similares pueden agruparse en estanterías con canaletas de retención, verificando siempre sus Hojas de Datos de Seguridad (HDS) individuales (por ejemplo, ácidos orgánicos vs. inorgánicos).';
+            } else if (pair === 'corrosivos+toxicos') {
+                title = 'INCOMPATIBLE — PELIGRO DE GAS TÓXICO';
+                desc = 'Separar estrictamente corrosivos de tóxicos. Su contacto puede liberar gases altamente tóxicos para el personal.';
+            } else if (pair === 'corrosivos+inflamables') {
+                title = 'INCOMPATIBLE — PELIGRO DE EXPLOSIÓN / FUEGO';
+                desc = 'No almacenar corrosivos junto con líquidos o gases inflamables; existe riesgo elevado de ignición y explosión.';
+            } else if (pair === 'inflamables+oxidantes') {
+                title = 'INCOMPATIBLE — PELIGRO DE EXPLOSIÓN / FUEGO VIOLENTO';
+                desc = 'Los oxidantes (comburentes) aceleran la combustión de los inflamables. Deben almacenarse en gabinetes independientes y alejados.';
+            } else if (pair === 'acidos+bases') {
+                title = 'INCOMPATIBLE — HUMOS CORROSIVOS Y CALOR';
+                desc = 'La neutralización accidental entre ácidos fuertes y bases fuertes genera calor intenso, proyecciones y humos corrosivos. Ubicar en estantes inferiores separados con retención independiente.';
+            } else {
+                title = 'REQUIERE SEPARACIÓN PREVENTIVA POR CLASE DE PELIGRO SGA';
+                desc = 'Conforme a las reglas de almacenamiento de la Sesión 12, agrupa únicamente productos con características similares, mantén los corrosivos en estantes inferiores y confina los tóxicos en gabinetes dedicados.';
+            }
+
+            fb.innerHTML = `<strong>${title}</strong><p style="margin-top:0.5rem;">${desc}</p>`;
+        }
+
+        // Validación de Bitácora Ejercicio 14
+        function guardarBitacoraE14() {
+            const p1 = document.getElementById('e14-peligros').value.trim();
+            const p2 = document.getElementById('e14-vias').value.trim();
+            const p3 = document.getElementById('e14-medidas').value.trim();
+            const fb = document.getElementById('fb-e14');
+            fb.classList.add('show');
+
+            if (!p1 || !p2 || !p3) {
+                fb.innerHTML = '<strong>Faltan apartados por completar:</strong> Asegúrate de redactar los tres bloques (1. Peligros y condiciones, 2. Vías y causas, y 3. Medidas preventivas/correctivas) antes de compartir tus conclusiones con el grupo.';
+            } else {
+                fb.innerHTML = '<strong>Bitácora lista para plenaria grupal:</strong> Han registrado los tres ejes solicitados en el Ejercicio 14 (identificación de peligros y condiciones inseguras, análisis de vías de exposición/causas y propuesta de controles preventivos y correctivos).';
+            }
+        }
+    </script>
+</body>
+</html>
